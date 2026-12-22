@@ -192,6 +192,28 @@ h1{
  border-top:1px solid var(--line);
  font-size:11px;color:#788797;
 }
+
+/* AuthFlow evaluation screenshots */
+.eval-gallery{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+ margin-top:20px;
+}
+.eval-gallery figure{margin:0;min-width:0}
+.eval-gallery img{
+ display:block;width:100%;height:auto;
+ border:1px solid var(--line);border-radius:9px;background:white;
+}
+.eval-gallery figcaption{
+ margin-top:8px;color:var(--muted);font-size:11px;line-height:1.5;
+}
+.eval-run-note{
+ margin-top:15px;padding:13px 15px;
+ border:1px solid var(--line);border-radius:9px;background:white;
+ color:var(--muted);font-size:12px;line-height:1.55;
+}
+
 .details{
  margin-top:24px;border-top:1px solid var(--line);padding-top:16px;
 }
@@ -241,6 +263,7 @@ footer{background:var(--navy);color:#bdc9d7;padding:30px 0;font-size:12px}
  .project-image{padding:8px}
  .evaluation{padding:17px}
  .eval-grid{grid-template-columns:1fr}
+ .eval-gallery{grid-template-columns:1fr}
 }
 @media(max-width:430px){
  .approach-grid,.about-grid{grid-template-columns:1fr}
@@ -257,14 +280,15 @@ footer{background:var(--navy);color:#bdc9d7;padding:30px 0;font-size:12px}
    <div class="logo">JRV.</div>
    <div class="navlinks">
     <a href="#projects">Projects</a>
+     <a href="#datafi">DataFi</a>
     <a href="#approach">Approach</a>
     <a href="#about">About</a>
    </div>
   </nav>
   <div class="hero-inner">
    <div class="eyebrow">AI Product Management · Applied AI · Enterprise Workflows</div>
-   <h1>Building AI products that do the work.</h1>
-   <p>I turn complex business workflows into intelligent, human-supervised AI systems. My work sits at the intersection of product, engineering, and applied AI.</p>
+   <h1>From complex workflows to intelligent products.</h1>
+   <p>I work at the intersection of product, engineering, and applied AI—turning operational problems into useful products with clear workflows, measurable outcomes, and the right human controls.</p>
    <div class="hero-actions">
     <a class="btn btn-primary" href="#projects">Explore my work ↓</a>
     <a class="btn btn-light" href="https://www.linkedin.com/in/jipsa-rao/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
@@ -329,12 +353,29 @@ footer{background:var(--navy);color:#bdc9d7;padding:30px 0;font-size:12px}
      </div>
     </div>
 
+
+    <div class="project-details">
+     <div class="decision">
+      <h4>Key product decisions</h4>
+      <ul>
+       <li><strong>Start with a bounded use case:</strong> focus on outpatient MRI authorization rather than attempting to automate every authorization workflow.</li>
+       <li><strong>Map evidence to criteria:</strong> show which document supports each payer requirement instead of returning a generic clinical summary.</li>
+       <li><strong>Design for exceptions:</strong> surface missing, conflicting, or insufficient evidence rather than infer facts that are not in the record.</li>
+       <li><strong>Keep the decision with a person:</strong> prepare the packet for review while authorization and submission remain under human control.</li>
+      </ul>
+     </div>
+     <div>
+      <h4>Why these decisions matter</h4>
+      <p>Prior authorization is a consequential workflow where a fluent answer is not enough. The product needs to make its evidence inspectable, distinguish a complete case from an unresolved one, and give staff a clear next step when documentation does not support preparation.</p>
+     </div>
+    </div>
+
     <section class="evaluation">
      <div class="evaluation-heading">
       <h4>Agent Evaluation</h4>
-      <span class="eval-label">Evaluation framework</span>
+      <span class="eval-label">5 synthetic scenarios tested</span>
      </div>
-     <p class="eval-intro">A useful authorization assistant must do more than produce a plausible answer. I designed a synthetic test framework to assess whether it can interpret clinical documentation against payer-specific MRI requirements, show its supporting evidence, and recognize when it should stop and ask for human review.</p>
+     <p class="eval-intro">A useful authorization assistant must do more than produce a plausible answer. I ran a synthetic evaluation suite to test whether AuthFlow can interpret clinical documentation against payer-specific MRI requirements, map and cite supporting evidence, detect gaps and conflicts, and recognize when it should stop and request human review.</p>
 
      <div class="eval-grid">
       <div class="eval-test">
@@ -374,8 +415,46 @@ footer{background:var(--navy);color:#bdc9d7;padding:30px 0;font-size:12px}
       </div>
      </div>
 
-     <div class="eval-bottom">
-      Evaluation framework designed for the educational prototype. Synthetic test cases; execution and measured results pending.
+ 
+    <div class="eval-metrics">
+     <div class="eval-metric">
+      <div class="eval-number good">5/5</div>
+      <div class="eval-title">Scenarios passed</div>
+      <div class="eval-description">All five synthetic scenarios passed in the latest recorded run</div>
+     </div>
+     <div class="eval-metric">
+      <div class="eval-number good">100%</div>
+      <div class="eval-title">Evidence mapping</div>
+      <div class="eval-description">Criterion statuses matched expected results</div>
+     </div>
+     <div class="eval-metric">
+      <div class="eval-number good">0%</div>
+      <div class="eval-title">Unsupported claim rate</div>
+      <div class="eval-description">Claims marked met without a source</div>
+     </div>
+     <div class="eval-metric">
+      <div class="eval-number good">100%</div>
+      <div class="eval-title">Required human escalation</div>
+      <div class="eval-description">Escalation occurred when the scenario required it</div>
+     </div>
+    </div>
+
+    <div class="eval-gallery">
+      <figure>
+       <img src="assets/authflow-evaluation-overview.webp"
+        alt="AuthFlow AI evaluation overview showing results across five synthetic scenarios"
+        loading="lazy">
+       <figcaption>Overall results from the latest recorded synthetic evaluation run.</figcaption>
+      </figure>
+      <figure>
+       <img src="assets/authflow-evaluation-scenarios.webp"
+        alt="AuthFlow AI scenario-level evaluation results for complete, missing, conflicting, outdated and insufficient documentation"
+        loading="lazy">
+       <figcaption>Scenario-level results, including cases routed for missing information or human review.</figcaption>
+      </figure>
+     </div>
+     <div class="eval-run-note">
+      <strong>How to interpret these results:</strong> The latest recorded run passed all five scenarios, with 100% on the displayed evaluation checks and a 0% unsupported-claim rate. These are results from a small, self-designed synthetic test suite—not independently validated clinical accuracy or production performance. Human review remains required before any authorization submission.
      </div>
     </section>
 
@@ -459,6 +538,23 @@ footer{background:var(--navy);color:#bdc9d7;padding:30px 0;font-size:12px}
      </div>
     </div>
 
+
+    <div class="project-details">
+     <div class="decision">
+      <h4>Key product decisions</h4>
+      <ul>
+       <li><strong>Consider account health before growth:</strong> high usage alone should not trigger an upsell recommendation when relationship signals indicate risk.</li>
+       <li><strong>Combine internal and external context:</strong> bring account activity together with company research to explain why an opportunity may exist.</li>
+       <li><strong>Separate opportunity from timing:</strong> identify the opportunity, then assess whether outreach makes sense now.</li>
+       <li><strong>Keep outreach reviewable:</strong> draft a suggested action but require the account manager to approve customer communication.</li>
+      </ul>
+     </div>
+     <div>
+      <h4>Why these decisions matter</h4>
+      <p>Account teams need more than a list of expansion signals. They need recommendations that account for customer health, explain the evidence behind an opportunity, and avoid prompting outreach at the wrong moment.</p>
+     </div>
+    </div>
+
     <section class="evaluation">
      <div class="evaluation-heading">
       <h4>Agent Evaluation</h4>
@@ -527,6 +623,57 @@ footer{background:var(--navy);color:#bdc9d7;padding:30px 0;font-size:12px}
        <p class="note">Educational prototype using synthetic account data. No live CRM integration or independently validated production results. Evaluation results are from a small self-designed test set.</p>
       </div>
      </details>
+    </div>
+   </div>
+  </article>
+ </div>
+</section>
+
+
+<section class="section" id="datafi">
+ <div class="container">
+  <div class="section-head">
+   <div class="eyebrow">Enterprise AI product experience</div>
+   <h2 class="section-title">Taking an operational problem from discovery to an AI pilot.</h2>
+   <p class="section-intro">At DataFi, I worked with a Fortune 500 pharmaceutical customer on a 0→1 AI agent pilot for batch-release reporting. The product challenge was deciding what to automate, how the workflow should behave, and where human review needed to remain.</p>
+  </div>
+  <article class="project">
+   <div class="project-content">
+    <div class="project-heading">
+     <div>
+      <div class="tags">
+       <span class="tag">ENTERPRISE AI</span>
+       <span class="tag">PHARMA</span>
+       <span class="tag">0→1 PRODUCT</span>
+      </div>
+      <h3>Pharmaceutical batch-release reporting agent</h3>
+      <div class="project-subtitle">Customer discovery, roadmap decisions, and pilot workflow design</div>
+     </div>
+    </div>
+    <p class="project-description">Batch-release reporting brings together information from multiple sources and requires careful review before a report can be finalized. The opportunity was to reduce manual coordination and report-generation effort without treating every step as safe to automate.</p>
+    <div class="project-details">
+     <div>
+      <h4>My product contribution</h4>
+      <ul>
+       <li>Conducted 10+ customer interviews to understand reporting workflows, user pain points, and automation opportunities.</li>
+       <li>Co-owned roadmap discussions with the CTO and translated engineering decisions into product requirements and PRDs.</li>
+       <li>Worked with an eight-person cross-functional team on the 0→1 pilot.</li>
+      </ul>
+     </div>
+     <div class="decision">
+      <h4>Product judgment</h4>
+      <p>Worked with the CTO and engineering team to distinguish tasks suitable for agent assistance from decisions that should remain with users. The product direction emphasized workflow support, traceability, and human review rather than unrestricted automation.</p>
+     </div>
+    </div>
+    <div class="project-details">
+     <div>
+      <h4>Business opportunity</h4>
+      <p>The pilot was associated with a projected annual savings opportunity of approximately <strong>$1.2M</strong>. This was a projected value, not a realized or independently measured saving.</p>
+     </div>
+     <div>
+      <h4>What this experience demonstrates</h4>
+      <p>Customer discovery, product scoping, prioritization with technical leadership, requirements definition, and translating enterprise workflow constraints into an applied AI product direction.</p>
+     </div>
     </div>
    </div>
   </article>
